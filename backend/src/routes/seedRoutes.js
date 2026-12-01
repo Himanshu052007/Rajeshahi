@@ -81,7 +81,7 @@ const sampleProducts = [
 
 // @route   GET /api/seed
 // @desc    One-time seed — REMOVE after use
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
   try {
     await Product.deleteMany({});
     await User.deleteMany({ email: 'admin@rajeshahi.com' });
@@ -94,11 +94,14 @@ router.get('/', async (req, res) => {
       role: 'admin',
     });
 
-    await Product.insertMany(sampleProducts);
+    // Insert products one by one to avoid insertMany issues
+    for (const p of sampleProducts) {
+      await Product.create(p);
+    }
 
     res.json({
       success: true,
-      message: `✅ Seeded ${sampleProducts.length} products + admin user`,
+      message: `Seeded ${sampleProducts.length} products + admin user successfully`,
       adminEmail: 'admin@rajeshahi.com',
       adminPassword: 'admin123',
     });
