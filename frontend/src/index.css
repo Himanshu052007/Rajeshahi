@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #6B1A3A;
+  --color-maroon-dark: #4A1128;
+  --color-maroon-light: #8B2252;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C97A;
+  --color-gold-dark: #A07830;
+  --color-cream: #FDF6E3;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #FDFAF5;
+    color: #1A0A10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-devanagari {
+    font-family: 'Noto Serif Devanagari', 'Mangal', serif;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6B1A3A;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .btn-primary {
+    background-color: #C9A84C;
+    color: #6B1A3A;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    border: 1px solid #C9A84C;
+    display: inline-block;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: #E8C97A;
+    box-shadow: 0 4px 12px rgba(201, 168, 76, 0.4);
+    transform: scale(1.02);
+  }
+
+  .btn-outline {
+    border: 2px solid #C9A84C;
+    color: #C9A84C;
+    padding: 0.75rem 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: inline-block;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    background-color: #C9A84C;
+    color: #6B1A3A;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FDF6E3; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6B1A3A; }
+
+/* Swiper custom styles */
+.swiper-pagination-bullet-active {
+  background-color: #C9A84C !important;
+}
