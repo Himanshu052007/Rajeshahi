@@ -81,15 +81,14 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Auto-generate slug
-productSchema.pre('save', function (next) {
+// Auto-generate slug using async pre-save (Mongoose 7+ style)
+productSchema.pre('save', async function () {
   if (this.isModified('name')) {
     this.slug = this.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
   }
-  next();
 });
 
 module.exports = mongoose.model('Product', productSchema);
