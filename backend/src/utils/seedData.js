@@ -2,7 +2,7 @@
  * Seed script — run once to populate initial products and admin user
  * Usage: node src/utils/seedData.js
  */
-require('dotenv').config({ path: '../.env' });
+require('dotenv').config({ path: require('path').join(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const connectDB = require('../config/db');
