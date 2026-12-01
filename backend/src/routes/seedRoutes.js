@@ -1,6 +1,5 @@
 const express = require('express');
 const router = express.Router();
-const mongoose = require('mongoose');
 const User = require('../models/User');
 const Product = require('../models/Product');
 
@@ -34,7 +33,7 @@ const sampleProducts = [
   },
   {
     name: 'Indo-Western Dhoti Set',
-    description: 'A modern Indo-Western ensemble combining a structured kurta with a stylish dhoti pant. Contemporary silhouette meets traditional craft.',
+    description: 'A modern Indo-Western ensemble combining a structured kurta with a stylish dhoti pant.',
     price: 5999, discountPrice: 4999, category: 'Indo-Western', fabric: 'Blended', occasion: 'Party',
     sizes: [{ size: 'S', stock: 4 }, { size: 'M', stock: 7 }, { size: 'L', stock: 9 }, { size: 'XL', stock: 6 }, { size: 'XXL', stock: 3 }],
     images: [{ url: 'https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=600', public_id: 'sample4' }],
@@ -43,7 +42,7 @@ const sampleProducts = [
   },
   {
     name: 'Velvet Wedding Sherwani',
-    description: 'Luxurious velvet sherwani in deep maroon with gold thread work. The pinnacle of bridal wear for the modern Indian groom.',
+    description: 'Luxurious velvet sherwani in deep maroon with gold thread work.',
     price: 22999, discountPrice: 18999, category: 'Wedding Collection', fabric: 'Velvet', occasion: 'Wedding',
     sizes: [{ size: 'S', stock: 2 }, { size: 'M', stock: 5 }, { size: 'L', stock: 6 }, { size: 'XL', stock: 4 }, { size: 'XXL', stock: 2 }],
     images: [{ url: 'https://images.unsplash.com/photo-1622495966027-e0173192c728?w=600', public_id: 'sample5' }],
@@ -52,7 +51,7 @@ const sampleProducts = [
   },
   {
     name: 'Linen Casual Kurta',
-    description: 'Breathable linen kurta for effortless style. Perfect for summer festivities and casual occasions.',
+    description: 'Breathable linen kurta for effortless style. Perfect for summer festivities.',
     price: 1799, discountPrice: 0, category: 'Kurta', fabric: 'Linen', occasion: 'Casual',
     sizes: [{ size: 'S', stock: 12 }, { size: 'M', stock: 15 }, { size: 'L', stock: 14 }, { size: 'XL', stock: 10 }, { size: 'XXL', stock: 6 }],
     images: [{ url: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600', public_id: 'sample6' }],
@@ -61,7 +60,7 @@ const sampleProducts = [
   },
   {
     name: 'Silk Pajama Set',
-    description: 'An elegant kurta-pajama set in pure silk. Comfortable yet regal — ideal for religious ceremonies and family gatherings.',
+    description: 'An elegant kurta-pajama set in pure silk. Comfortable yet regal.',
     price: 4499, discountPrice: 3799, category: 'Pajama Set', fabric: 'Silk', occasion: 'Festival',
     sizes: [{ size: 'S', stock: 8 }, { size: 'M', stock: 12 }, { size: 'L', stock: 10 }, { size: 'XL', stock: 7 }, { size: 'XXL', stock: 4 }],
     images: [{ url: 'https://images.unsplash.com/photo-1619610219879-7a9a6abe7e25?w=600', public_id: 'sample7' }],
@@ -79,35 +78,31 @@ const sampleProducts = [
   },
 ];
 
-// @route   GET /api/seed
-// @desc    One-time seed — REMOVE after use
-router.get('/', async (req, res, next) => {
-  try {
-    await Product.deleteMany({});
-    await User.deleteMany({ email: 'admin@rajeshahi.com' });
-
-    await User.create({
+router.get('/', (req, res) => {
+  Product.deleteMany({})
+    .then(() => User.deleteMany({ email: 'admin@rajeshahi.com' }))
+    .then(() => User.create({
       name: 'Admin',
       email: 'admin@rajeshahi.com',
       phone: '8149610530',
       password: 'admin123',
       role: 'admin',
+    }))
+    .then(() => {
+      const promises = sampleProducts.map(p => Product.create(p));
+      return Promise.all(promises);
+    })
+    .then(() => {
+      res.json({
+        success: true,
+        message: 'Seeded 8 products and admin user successfully!',
+        adminEmail: 'admin@rajeshahi.com',
+        adminPassword: 'admin123',
+      });
+    })
+    .catch((err) => {
+      res.status(500).json({ success: false, message: err.message });
     });
-
-    // Insert products one by one to avoid insertMany issues
-    for (const p of sampleProducts) {
-      await Product.create(p);
-    }
-
-    res.json({
-      success: true,
-      message: `Seeded ${sampleProducts.length} products + admin user successfully`,
-      adminEmail: 'admin@rajeshahi.com',
-      adminPassword: 'admin123',
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
 });
 
 module.exports = router;
